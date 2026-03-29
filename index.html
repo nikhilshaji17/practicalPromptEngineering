@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prompt Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel form-panel">
+        <h1>Prompt Library</h1>
+        <p class="subtitle">Capture and reuse your best prompts.</p>
+
+        <form id="promptForm" class="prompt-form">
+          <label for="promptTitle">Prompt Title</label>
+          <input
+            id="promptTitle"
+            name="promptTitle"
+            type="text"
+            placeholder="e.g. Refactor Helper"
+            required
+          />
+
+          <label for="modelName">Model Name</label>
+          <input
+            id="modelName"
+            name="modelName"
+            type="text"
+            maxlength="100"
+            placeholder="e.g. gpt-5.3-codex"
+            required
+          />
+
+          <label for="promptContent">Prompt Content</label>
+          <textarea
+            id="promptContent"
+            name="promptContent"
+            rows="6"
+            placeholder="Write your reusable prompt here..."
+            required
+          ></textarea>
+
+          <button type="submit">Save Prompt</button>
+        </form>
+      </section>
+
+      <section class="panel list-panel">
+        <header class="list-header">
+          <h2>Saved Prompts</h2>
+          <select id="sortSelect" class="sort-select">
+            <option value="newest">Created (Newest)</option>
+            <option value="rating">Highest Rated</option>
+          </select>
+        </header>
+        <div id="promptList" class="prompt-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

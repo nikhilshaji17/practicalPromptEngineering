@@ -1,0 +1,104 @@
+Prompt Engineering: The process of writing effective instructions for your model
+  such that it consistently generates content that meets your requirements.
+
+LLM: 
+  1. Token-by-token generation means they are like advanced autocomplete
+  2. Pattern predictors that predict one word at a time
+  3. They are non-deterministic
+
+LLM models have training cutoff dates. So even though they can search the internet,
+  the results may not be very useful.
+
+Temperature: 0 = deterministic, 2 = chaotic
+Basically, at low temps, the LLM will pick the token that is that has the highest probability.
+At high temps, less probabilistic token will have higher chances of appearing.
+
+Top P: This determines the probability range you consider in your outputs.
+  Example: Prompt = What color is the sky? Response = Blue(75%), Gray(20%) and Orange(5%)
+  If Top P is 95%, it will consider whatever tokens land in the top 95 percentile. (So blue, gray and orange).
+  If Top P is 50% however, it will only consider Blue. (Since blue is the only one in the top 50 percentile)
+
+From a bell curve perspective, temperature allows the bottom percentile to be selected, 
+  while top p decides the cutoff. (What even makes it to the bottom percentile).
+
+Tokens:
+They are roughly .75 words. (This does not include , or . or other punctuation symbols)
+Every message we send actually includes all the previous input and output messages. So
+Context limits will be quadratic (N^2).
+
+As we hit context limits, older context drops off.
+
+System message:
+This is usually set up by the provider. This also takes up a part of the 
+  context window.
+
+Prompts:
+
+1. Standard prompt: 
+  a. The most straight-forward way to prompt.
+  b. We directly ask the agent the question.
+  c. Quality of question impacts quality of answer.
+  d. Example: Name some colors? (The task request is vague, and is not
+    pinpointed at a particular outcome).
+
+2. Zero shot:
+  a. Direct task request, without any examples.
+  b. All Zero shot prompts are standard prompts, but all standard prompts
+    are not zero shot.
+  c. The model works entirely on pre-trained knowledge
+  d. Example: Create a prompt library application in HTML, CSS, and JavaScript.
+      Create an HTML page with a form containing fields for the prompt title and content
+      Add a save prompt button that saves to localStorage
+      Display saved prompts in cards
+      Each prompt card should show the title, a content preview of a few words, and a delete button
+  e. The difference here is this is more specific than a standard prompt, for a specific task.
+    However, we still do not provide any examples.
+
+3. One shot prompt:
+  a. We provide a single example of what we want our output to look like in the prompt
+  b. Write an engaging introduction for a blog post about remote work productivity.
+
+    Example:
+    Topic: Benefits of morning exercise
+    Introduction: "Picture this: It's 6 AM, your alarm goes off, and instead of hitting snooze, you lace up your sneakers. Sound impossible? Here's the thing—those who exercise before breakfast report 23% higher energy levels throughout their workday. But the real secret isn't just the exercise itself; it's what happens to your brain chemistry in those precious morning hours."
+      Now write an introduction for: Remote work productivity tips
+  c. When writing code related prompts, provide an example of a general case, and not an edge case
+  d. Useful for building a base quickly, and building off of that.
+
+4. Few shot prompting:
+  a. We provide 2+ examples.
+  b. Include a general case, and a few edge cases
+  c. More effective with larger models.
+
+When using a few shot prompt to create a feature, remember to include the following in your prompt:
+  a. A clear feature description - What do you want the feature to do?
+  b. Technical requirements - What tech will this feature use? JS, HTML and CSS or more?
+  c. Implementation details - Where will this feature go? What should it do when you click
+    its different options
+  d. Expected deliverables - What is the output you are expecting? How should it look on screen?
+  e. Data structure/integration notes
+
+Context Placement:
+a. Where you place information matters.
+b. Models tend to "remember" information better in the beginning and 
+  at the end of your document.
+c. Example: Suppose you have a 20 page pdf. Asking questions about the 
+  first 3 pages will provide best output. The last 3 pages will provide
+  decent output. The middle section will provide worse output than
+  providing 0 context, and just asking a model the question directly.
+d. So occasionally, when stuck in a bug loop, it is a better option to clear
+  up your context.
+e. Also, place important information towards the beginning of your input.
+
+Structured output:
+a. This will give us structured outputs.
+b. Use examples and schemas to enforce output format
+c. Good for test cases, data extraction (in JSON format maybe?) and so on
+d. Also very important for multi-agent AI applications, where you pass 
+  a structured output as the input of the next agent.
+
+Chain of thought:
+a. Asks the model to explain its "reasoning" process step by step.
+b. By adding the statement "Let us think step by step", we can boost accuracy 
+  of our model by upto 80 percent.
+
